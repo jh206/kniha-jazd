@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": "web",
+    "ignore": ["**/.*", "**/gha-creds-*.json"],
+    "headers": [
+      {
+        "source": "/android/**/*.apk",
+        "headers": [{ "key": "Content-Type", "value": "application/vnd.android.package-archive" }]
+      },
+      {
+        "source": "/android/latest.json",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}
