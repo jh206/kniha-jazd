@@ -4,7 +4,7 @@ name: Publish to Firebase Hosting
 on:
   push:
     branches: [main]
-    paths: ["web/**", "firebase.json"]
+    paths: ["web/**", "firebase.json", ".github/workflows/web.yml"]
   workflow_dispatch:
 concurrency: hosting
 permissions:
@@ -19,7 +19,4 @@ jobs:
         with:
           workload_identity_provider: projects/467543673911/locations/global/workloadIdentityPools/github/providers/kniha-jazd
           service_account: github-hosting@businesscarlog.iam.gserviceaccount.com
-      - uses: FirebaseExtended/action-hosting-deploy@0cbcac4740c2bfb00d632f0b863b57713124eb5a # v0.9.0
-        with:
-          projectId: businesscarlog
-          channelId: live
+      - run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project businesscarlog --non-interactive
